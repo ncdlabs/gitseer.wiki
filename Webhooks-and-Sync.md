@@ -41,4 +41,4 @@ Manual Sync and background reconcile both take a per-`instance_id` lease (`sync_
 
 ## Consistency model
 
-Near-real-time via webhooks + eventual consistency via reconcile. Each forge remains authoritative; GitSeer stores an operational index across instances.
+Webhooks apply updates immediately; periodic reconcile fills gaps. Each forge is authoritative; GitSeer keeps an operational index across instances.

@@ -22,12 +22,11 @@
 | `/actions-popout` | Active Actions detached window |
 | `/settings` | Preferences / Integration / Access / Notifications / Status tabs |
 | `/setup` | First-run wizard (bootstrap admin) |
-| Login | Gitea OAuth + optional bootstrap |
+| Login | Gitea OAuth, GitHub OAuth, optional bootstrap |
 
 ## Dashboard
 
-- Summary metrics from `GET /api/v1/summary?days=` (allowlist **0 / 1 / 7 / 30 / 90**, default **0** / Now; UI persists last choice in `gitseer-dashboard-range-days`)
-- Range persisted in `gitseer-dashboard-range-days`
+- Summary metrics from `GET /api/v1/summary?days=` (allowlist **0 / 1 / 7 / 30 / 90**, default **0** / Now; last choice in `gitseer-dashboard-range-days`)
 - Repositories count is inventory (not time-ranged); open PRs, attention, failed, and running respect the window (`Now` = current open/running state; failed = attention-linked only)
 - Progressive stats from `GET /api/v1/stats?days=&section=` where `section` is `core` | `trends` | `duration` | `all` (default `all`): metrics from summary, breakdowns from `core`, trend charts + conclusions from `trends`, run-duration callout from `duration` last. `Now` skips trends/duration requests
 - Background precache of all range presets (summary+core → trends → duration) after the active range settles; SSE invalidation re-warms the same layers after a short debounce
