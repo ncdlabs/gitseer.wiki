@@ -1,15 +1,15 @@
 # GitSeer
 
-Self-hosted CI/CD and pull-request operations console for [Gitea](https://gitea.com) and [GitHub](https://github.com) (dual-forge). Aggregates repositories, open PRs, Actions/workflow runs, and attention items into one ACL-aware UI. Each forge stays the system of record; GitSeer syncs via API and webhooks.
+Self-hosted CI/CD and pull-request ops console for [Gitea](https://gitea.com) and [GitHub](https://github.com). Technical IDs: binary/module/Helm `gitseer`, env `GITSEER_*`.
 
-Login: bootstrap password and/or Gitea OAuth and GitHub OAuth (Authorization Code + PKCE). GitHub inventory sync still uses a service PAT. GitLab and Bitbucket are Coming Soon. No forge fork, no per-repo agents, no SaaS dependency.
+Aggregates repositories, open PRs, Actions/workflow runs, and attention items into one ACL-scoped UI. Each forge stays the system of record; GitSeer syncs via API and webhooks. Login is bootstrap password and/or Gitea OAuth (PKCE) and GitHub OAuth (PKCE). No forge fork, no per-repo agents, no SaaS dependency. GitLab and Bitbucket are Coming Soon.
 
 | | |
 |--|--|
 | **Source** | [github.com/ncdlabs/gitseer](https://github.com/ncdlabs/gitseer) |
 | **License** | Apache-2.0 |
 | **Maintainer** | [ncdLabs](https://ncdlabs.com) |
-| **In-repo README** | [README.md](https://github.com/ncdlabs/gitseer/blob/main/README.md) |
+| **README** | [README.md](https://github.com/ncdlabs/gitseer/blob/main/README.md) |
 | **In-repo docs** | [docs/](https://github.com/ncdlabs/gitseer/tree/main/docs) |
 | **Live** | [gitseer.ncdlabs.com](https://gitseer.ncdlabs.com) |
 
@@ -32,22 +32,22 @@ Login: bootstrap password and/or Gitea OAuth and GitHub OAuth (Authorization Cod
 
 ## Features
 
-- **Dashboard** — summary + progressive stats (Now / 1 / 7 / 30 / 90 day windows)
+- **Dashboard** — summary and stats (Now / 1 / 7 / 30 / 90 day windows)
 - **Inbox** — authored / review / failing CI / blocked-on-me queue with saved filters
-- **Attention** — severities `critical` / `warning` / `waiting`; mutes/snoozes; optional log tail
-- **Repositories** — health rollup + failure clusters; deep-link detail
-- **Pull requests** — CI + review badges across accessible repos
-- **Pipelines** — runs grouped by action; rerun/cancel; Active Actions flyout / pop-out
-- **Notifications** — self-hosted SMTP + Slack/Discord/generic HTTPS (no ncdLabs relay)
-- **Setup wizard** — Prepare (encryption) → forge picker → Connect → Validate → Finish
+- **Attention** — `critical` / `warning` / `waiting`, mute/snooze, optional log tail
+- **Repositories** — health rollup and failure clusters
+- **Pull requests** — CI and review badges across accessible repos
+- **Pipelines** — runs by action; rerun/cancel; Active Actions flyout / pop-out
+- **Notifications** — self-hosted SMTP + Slack/Discord/generic HTTPS
+- **Setup wizard** — Prepare → forge picker → Connect → Validate → Finish
 - **Settings** — Preferences / Integration / Access / Notifications / Status
-- **Ops** — SSE live updates, Prometheus metrics, retention purge, backup/restore CLI
-- Optional Gitea custom-template UI links (`install-ui` / Download Gitea UI Snippets)
+- SSE live updates, Prometheus metrics, retention purge, backup/restore CLI
+- Optional Gitea custom-template links (`install-ui` / Download Gitea UI Snippets)
 
-## Out of scope
+## Not in scope
 
 - Writing workflow YAML, owning runners, or replacing forge Actions
-- GitLab / Bitbucket forge clients (Coming Soon — ask before implementing)
+- GitLab / Bitbucket forge clients (Coming Soon)
 - Redis / WebSockets
 - ncdLabs-hosted notification relay
 
