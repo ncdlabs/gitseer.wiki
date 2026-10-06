@@ -11,7 +11,6 @@ Aggregates repositories, open PRs, Actions/workflow runs, and attention items in
 | **Maintainer** | [ncdLabs](https://ncdlabs.com) |
 | **README** | [README.md](https://github.com/ncdlabs/gitseer/blob/main/README.md) |
 | **In-repo docs** | [docs/](https://github.com/ncdlabs/gitseer/tree/main/docs) |
-| **Live** | [gitseer.ncdlabs.com](https://gitseer.ncdlabs.com) |
 
 ## Guides
 
